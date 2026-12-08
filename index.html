@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nawader Juha Studio — Arabic Folklore Animation &amp; Creator Publishing</title>
+  <meta name="description" content="Official creator web studio for Nawader Juha — illustrated Arabic folklore animation production, preview, and creator-authorized TikTok video publishing." />
+  <!-- TIKTOK_SITE_VERIFICATION: Paste TikTok's meta verification tag here if requested during review -->
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/avatar.png" alt="Nawader Juha Studio logo" />
+        <span>
+          Nawader Juha Studio
+          <span class="brand-sub">نوادر جحا ستوديو</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="active" href="./index.html">Overview</a>
+        <a href="./studio.html">Creator Studio</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a class="btn btn-primary" href="./studio.html">Open Publisher</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-pill">Original 2D Arabic Storytelling &amp; Creator Publishing</span>
+          <h1>Animated Arabic Folklore, Crafted &amp; Published by Creators</h1>
+          <p class="ar-tagline" lang="ar">استوديو إنتاج ونشر حكايات وطرائف التراث العربي المصوّرة</p>
+          <p class="lead">
+            <strong>Nawader Juha Studio</strong> is a web-based creative studio built for storytellers producing
+            original 2D illustrated Arabic heritage episodes. Creators assemble storyboards, review vertical
+            <code>9:16</code> episodes, configure TikTok privacy and interaction settings, and publish directly to
+            their authorized TikTok accounts via official TikTok APIs.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./studio.html">Launch Creator Studio</a>
+            <a class="btn btn-secondary" href="#tiktok-integration">How TikTok Integration Works</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img class="banner" src="./assets/banner.png" alt="Nawader Juha animated storytelling banner" />
+          <div class="hero-card-body">
+            <img class="mini-avatar" src="./assets/avatar.png" alt="Juha illustrated character emblem" />
+            <div>
+              <strong>Nawader Juha | نوادر جحا</strong>
+              <span>Illustrated Arabic literature &amp; witty heritage stories for general audiences</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for Transparent, Creator-Controlled Publishing</h2>
+          <p>
+            Every episode starts with original hand-crafted SVG artwork, classical Arabic narration, and frame-accurate
+            animation — followed by an explicit creator review step before publishing.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Original 2D Illustrated Episodes</h3>
+            <p>
+              Stories are adapted from classical Arabic folklore and rendered cleanly in Full HD vertical
+              <code>1080×1920</code> format with custom character rigs and synced voiceover.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Creator-First Review UI</h3>
+            <p>
+              Before posting to TikTok, creators inspect their connected profile details, preview the video, choose
+              their exact privacy level, toggle comments/duets/stitches, and confirm TikTok's Music Usage policy.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Official TikTok API Integration</h3>
+            <p>
+              Authentication relies exclusively on TikTok Login Kit OAuth 2.0, and uploads use TikTok's official
+              Content Posting API (<code>FILE_UPLOAD</code>) with zero scraping or unauthorized automation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiktok-integration" class="band">
+      <div class="container">
+        <div class="card">
+          <div class="section-head" style="margin-bottom: 14px;">
+            <h2>TikTok API Permissions &amp; Data Handling</h2>
+            <p>
+              Nawader Juha Studio requests only the minimum scopes required to identify the signed-in creator and
+              publish creator-approved videos.
+            </p>
+          </div>
+
+          <div class="scope-list">
+            <div class="scope-item">
+              <div>
+                <strong>Creator Profile Verification</strong>
+                <p>Displays the authenticated creator's nickname and avatar inside the Creator Studio before posting.</p>
+              </div>
+              <span class="scope-code">user.info.basic</span>
+            </div>
+            <div class="scope-item">
+              <div>
+                <strong>Upload Video Drafts</strong>
+                <p>Uploads rendered MP4 episodes to the creator's TikTok inbox so they can finalize edits inside TikTok.</p>
+              </div>
+              <span class="scope-code">video.upload</span>
+            </div>
+            <div class="scope-item">
+              <div>
+                <strong>Direct Post (With Creator Controls)</strong>
+                <p>Queries live creator capabilities (<code>creator_info/query</code>) and publishes directly only after the creator manually selects privacy, interaction settings, and music consent.</p>
+              </div>
+              <span class="scope-code">video.publish</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Official Nawader Juha Channels</h2>
+          <p>Explore our published Arabic folklore episodes across our verified brand channels.</p>
+        </div>
+        <div class="channel-grid">
+          <a class="channel-card" href="https://www.tiktok.com/@nawaderjuha" target="_blank" rel="noopener noreferrer">
+            <strong>TikTok</strong>
+            <small>@nawaderjuha</small>
+          </a>
+          <a class="channel-card" href="https://www.youtube.com/@Nawader_Juha" target="_blank" rel="noopener noreferrer">
+            <strong>YouTube</strong>
+            <small>@Nawader_Juha</small>
+          </a>
+          <a class="channel-card" href="https://www.instagram.com/nawader.juha" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram</strong>
+            <small>@nawader.juha</small>
+          </a>
+          <a class="channel-card" href="https://www.facebook.com/NawaderJuha" target="_blank" rel="noopener noreferrer">
+            <strong>Facebook</strong>
+            <small>NawaderJuha</small>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nawader Juha Studio. Original Arabic folklore storytelling for general audiences.</p>
+      <div class="footer-links">
+        <a href="./studio.html">Creator Studio</a>
+        <a href="./callback.html">OAuth Callback</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

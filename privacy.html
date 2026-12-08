@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Nawader Juha Studio</title>
+  <meta name="description" content="Privacy Policy describing how Nawader Juha Studio handles TikTok OAuth tokens, profile metadata, and creator-approved video uploads." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/avatar.png" alt="Nawader Juha Studio logo" />
+        <span>
+          Nawader Juha Studio
+          <span class="brand-sub">نوادر جحا ستوديو</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./studio.html">Creator Studio</a>
+        <a class="active" href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="legal-wrapper">
+      <h1>Privacy Policy</h1>
+      <p class="legal-meta">
+        <strong>Effective Date:</strong> December 8, 2026 &nbsp;•&nbsp;
+        <strong>Service:</strong> Nawader Juha Studio (Creator Publishing Web Application)
+      </p>
+
+      <h2>1. Overview</h2>
+      <p>
+        <strong>Nawader Juha Studio</strong> respects creator privacy and follows data minimization principles. This
+        Privacy Policy explains what information is accessed when you connect a TikTok account to our studio, how it is
+        used, how long it is kept, and how you can revoke access or request deletion at any time.
+      </p>
+
+      <h2>2. Information We Access via TikTok APIs</h2>
+      <p>When you voluntarily authorize your TikTok account via TikTok Login Kit OAuth 2.0, the Service accesses only
+        the data permitted by the scopes you approve:</p>
+      <ul>
+        <li><strong>Basic Profile Information (<code>user.info.basic</code>):</strong> Your TikTok <code>open_id</code>,
+          display name, and profile avatar URL, used solely to confirm the active creator account in the publishing
+          interface.</li>
+        <li><strong>Creator Publishing Capabilities:</strong> Live creator posting permissions returned by TikTok's
+          <code>creator_info/query</code> endpoint (allowed privacy levels, maximum video duration, and available
+          interaction settings).</li>
+        <li><strong>OAuth Tokens (<code>video.upload</code>, <code>video.publish</code>):</strong> Short-lived access
+          tokens and refresh tokens strictly required to upload or publish videos that you explicitly initiate.</li>
+        <li><strong>Video Files &amp; Post Metadata:</strong> The video file, caption, privacy choice, and interaction
+          settings you select inside the Creator Studio for transfer directly to TikTok's API endpoints.</li>
+      </ul>
+
+      <h2>3. How We Use Your Information</h2>
+      <ul>
+        <li>To authenticate your TikTok session and show which creator account will receive the video;</li>
+        <li>To enforce TikTok's required publishing controls (privacy options, duration limits, and interaction toggles);</li>
+        <li>To transmit creator-approved video files directly to TikTok via official Content Posting API endpoints;</li>
+        <li>To verify upload completion and surface publishing status to the creator.</li>
+      </ul>
+
+      <h2>4. Data Sharing &amp; Advertising</h2>
+      <p>
+        We do <strong>not</strong> sell, rent, trade, or transfer your TikTok data, OAuth tokens, or uploaded media to
+        advertisers, data brokers, or unrelated third parties. Video data is transmitted strictly between your creator
+        workspace and TikTok's official API servers.
+      </p>
+
+      <h2>5. Data Storage, Security &amp; Retention</h2>
+      <ul>
+        <li>This public website is hosted statically over HTTPS and does not collect tracking cookies or third-party ad
+          pixels.</li>
+        <li>OAuth tokens used by authorized studio publishing sessions are stored locally in restricted environment
+          configuration with encryption/access controls and are retained only while your integration remains active.</li>
+        <li>Uploaded videos are sent directly to TikTok via <code>FILE_UPLOAD</code> and are not permanently archived on
+          any third-party public server.</li>
+      </ul>
+
+      <h2>6. Revoking Access &amp; Data Deletion</h2>
+      <p>You remain in full control of your connection at all times:</p>
+      <ul>
+        <li><strong>Revoke from TikTok:</strong> Open the TikTok app → <em>Settings and privacy</em> → <em>Security and
+          permissions</em> → <em>Apps and services permissions</em> → select <strong>Nawader Juha Studio</strong> →
+          <em>Remove access</em>.</li>
+        <li><strong>Delete Local Tokens:</strong> Upon revocation or deletion request, any stored OAuth access and
+          refresh tokens are immediately purged and invalidated.</li>
+      </ul>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        Nawader Juha Studio is designed for general audiences and content creators and does not knowingly collect
+        personal information from children under 13 years of age.
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Material updates will be reflected by updating the
+        Effective Date at the top of this page.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy or wish to request deletion of any stored integration tokens,
+        please reach out via our official channels on the <a href="./index.html">homepage</a>, including
+        <a href="https://www.tiktok.com/@nawaderjuha" target="_blank" rel="noopener noreferrer">TikTok (@nawaderjuha)</a>
+        and
+        <a href="https://www.facebook.com/NawaderJuha" target="_blank" rel="noopener noreferrer">Facebook (NawaderJuha)</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nawader Juha Studio.</p>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./studio.html">Creator Studio</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

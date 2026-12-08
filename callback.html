@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAuth Callback — Nawader Juha Studio</title>
+  <meta name="description" content="TikTok Login Kit OAuth 2.0 callback handler for Nawader Juha Studio." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/avatar.png" alt="Nawader Juha Studio logo" />
+        <span>
+          Nawader Juha Studio
+          <span class="brand-sub">نوادر جحا ستوديو</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./studio.html">Creator Studio</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="legal-wrapper" style="max-width:720px;">
+      <span class="badge-pill">TikTok Login Kit OAuth 2.0 Redirect</span>
+      <h1 id="statusTitle">Authorization Callback Ready</h1>
+      <p id="statusDesc" style="margin-bottom:20px;">
+        This callback endpoint receives TikTok OAuth authorization responses for Nawader Juha Studio.
+      </p>
+
+      <div id="resultBox" class="status-box" style="margin-bottom:20px;">
+        Waiting for TikTok OAuth parameters (?code=...&amp;state=...).
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button id="copyCodeBtn" type="button" class="btn btn-teal" style="display:none;">Copy Authorization Code</button>
+        <a class="btn btn-primary" href="./studio.html">Return to Creator Studio</a>
+        <a class="btn btn-secondary" href="./index.html">Back to Home</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nawader Juha Studio.</p>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const state = params.get('state');
+      const scopes = params.get('scopes');
+      const error = params.get('error');
+      const errorDesc = params.get('error_description');
+
+      const statusTitle = document.getElementById('statusTitle');
+      const statusDesc = document.getElementById('statusDesc');
+      const resultBox = document.getElementById('resultBox');
+      const copyCodeBtn = document.getElementById('copyCodeBtn');
+
+      if (error) {
+        statusTitle.textContent = 'Authorization Declined or Failed';
+        statusDesc.textContent = 'TikTok returned an OAuth error. You can close this page or try connecting again.';
+        resultBox.textContent = JSON.stringify({ error, error_description: errorDesc || '' }, null, 2);
+        return;
+      }
+
+      if (code) {
+        const expectedState = sessionStorage.getItem('juha_tiktok_oauth_state');
+        const stateMatches = !expectedState || expectedState === state;
+        sessionStorage.setItem('juha_tiktok_last_code', code);
+
+        statusTitle.textContent = 'TikTok Account Authorized';
+        statusDesc.textContent = stateMatches
+          ? 'Authorization code received cleanly. Copy the code below for token exchange or return to the Creator Studio.'
+          : 'Authorization code received (opened directly outside an active Studio session).';
+
+        resultBox.textContent = JSON.stringify(
+          {
+            code,
+            scopes: scopes || 'user.info.basic,video.upload,video.publish',
+            state: state || null,
+            redirect_uri: window.location.origin + window.location.pathname
+          },
+          null,
+          2
+        );
+
+        copyCodeBtn.style.display = 'inline-flex';
+        copyCodeBtn.addEventListener('click', function () {
+          navigator.clipboard.writeText(code).then(function () {
+            copyCodeBtn.textContent = 'Copied!';
+            setTimeout(function () {
+              copyCodeBtn.textContent = 'Copy Authorization Code';
+            }, 2000);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

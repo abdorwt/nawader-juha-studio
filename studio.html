@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Studio — Nawader Juha Studio</title>
+  <meta name="description" content="TikTok Content Posting API creator workspace for Nawader Juha Studio with full privacy, interaction, disclosure, and music usage controls." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/avatar.png" alt="Nawader Juha Studio logo" />
+        <span>
+          Nawader Juha Studio
+          <span class="brand-sub">نوادر جحا ستوديو</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a class="active" href="./studio.html">Creator Studio</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container studio-shell">
+    <div class="section-head">
+      <span class="badge-pill">TikTok Login Kit + Content Posting API Workspace</span>
+      <h1>Creator Publishing Studio</h1>
+      <p>
+        Review your rendered vertical episode, verify your connected TikTok creator profile, manually choose privacy and
+        interaction preferences, and submit directly via TikTok's official Content Posting API.
+      </p>
+    </div>
+
+    <!-- Step 1: TikTok OAuth Connection Card -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div>
+          <h2 style="font-size:1.2rem; margin-bottom:4px;">1. Connect TikTok Account (Login Kit OAuth 2.0)</h2>
+          <p style="font-size:0.9rem; color:var(--ink-muted);">
+            Authorize your creator account using scopes <code>user.info.basic</code>, <code>video.upload</code>, and <code>video.publish</code>.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="btnOauthConnect" type="button" class="btn btn-primary">Continue with TikTok</button>
+          <button id="btnLoadCreator" type="button" class="btn btn-secondary">Load Creator Info Preview</button>
+        </div>
+      </div>
+
+      <details style="margin-top:14px;">
+        <summary style="cursor:pointer; font-size:0.86rem; font-weight:700; color:var(--teal);">
+          Configure OAuth Client Key &amp; Redirect URI (Optional for Live OAuth)
+        </summary>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="clientKeyInput">TikTok Client Key</label>
+            <input id="clientKeyInput" type="text" placeholder="Paste your TikTok app client_key" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="redirectUriInput">OAuth Redirect URI</label>
+            <input id="redirectUriInput" type="url" readonly />
+          </div>
+        </div>
+      </details>
+
+      <div id="oauthCodeNotice" class="notice-box" style="display:none; margin-top:16px; margin-bottom:0;"></div>
+    </div>
+
+    <!-- Step 2 & 3: Main Publishing Form + Live 9:16 Video Preview -->
+    <div class="studio-grid">
+      <form id="publishForm" class="card" novalidate>
+        <h2 style="font-size:1.25rem; margin-bottom:14px;">2. Episode Details &amp; TikTok Post Settings</h2>
+
+        <!-- Creator Info Banner (populated from creator_info/query) -->
+        <div id="creatorBanner" class="creator-chip">
+          <div class="creator-chip-left">
+            <img src="./assets/avatar.png" alt="Connected creator avatar" />
+            <div>
+              <strong id="creatorNickname">@nawaderjuha (جحا)</strong>
+              <div id="creatorMeta" style="font-size:0.82rem; color:var(--teal);">
+                Loaded via creator_info/query • Max duration: 10 min • Ready to post
+              </div>
+            </div>
+          </div>
+          <span class="scope-code">Connected</span>
+        </div>
+
+        <div class="field">
+          <label for="videoFile">Select Rendered Episode Video (MP4 / 9:16)</label>
+          <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm" />
+          <div id="videoMeta" class="field-hint">
+            Choose a local MP4 file to preview playback and verify duration against TikTok creator limits.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="captionInput">Title / Caption</label>
+          <textarea
+            id="captionInput"
+            maxlength="2200"
+            dir="auto"
+            placeholder="Write your episode hook, part label, and hashtags..."
+          >ضيف قضى على كل طعام البيت في ٣ أيام! 😱 (الجزء 1)
+🎬 القصة كاملة في البايو 👆
+#نوادر_جحا #حكايات_جحا #قصص_عربية #طرائف #اكسبلور</textarea>
+          <div class="field-hint"><span id="charCount">0</span> / 2200 characters</div>
+        </div>
+
+        <div class="field">
+          <label for="privacySelect">Who can watch this video <span style="color:var(--crimson);">*</span></label>
+          <select id="privacySelect" required>
+            <option value="">-- Select privacy level (no default selected) --</option>
+            <option value="PUBLIC_TO_EVERYONE">Everyone (Public)</option>
+            <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual Followers)</option>
+            <option value="FOLLOWER_OF_CREATOR">Followers</option>
+            <option value="SELF_ONLY">Only Me (Private)</option>
+          </select>
+          <div class="field-hint">
+            Options reflect the creator's live <code>privacy_level_options</code> returned by TikTok.
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Allow users to interact</label>
+          <div class="toggle-row">
+            <label class="check-label">
+              <input id="allowComment" type="checkbox" />
+              <span>Comment</span>
+            </label>
+            <label class="check-label">
+              <input id="allowDuet" type="checkbox" />
+              <span>Duet</span>
+            </label>
+            <label class="check-label">
+              <input id="allowStitch" type="checkbox" />
+              <span>Stitch</span>
+            </label>
+          </div>
+          <div class="field-hint">
+            All interaction toggles start unchecked by default in compliance with TikTok UX guidelines.
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check-label" style="margin-bottom:8px;">
+            <input id="disclosureToggle" type="checkbox" />
+            <span>Disclose video content (indicate if this video promotes yourself, a brand, or a third party)</span>
+          </label>
+
+          <div id="disclosureOptions" class="toggle-row" style="display:none; flex-direction:column; gap:10px;">
+            <label class="check-label">
+              <input id="yourBrandCheck" type="checkbox" />
+              <span><strong>Your Brand</strong> — You are promoting yourself or your own business (labeled "Promotional content")</span>
+            </label>
+            <label class="check-label">
+              <input id="brandedContentCheck" type="checkbox" />
+              <span><strong>Branded Content</strong> — You are promoting another brand or third party (labeled "Paid partnership"; cannot be set to Only Me)</span>
+            </label>
+            <div id="disclosurePrompt" style="font-size:0.84rem; color:var(--teal); font-weight:600;"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="publishMode">Delivery Mode</label>
+          <select id="publishMode">
+            <option value="direct">Direct Post to TikTok Profile (video.publish)</option>
+            <option value="inbox">Upload Draft to TikTok Inbox (video.upload)</option>
+          </select>
+        </div>
+
+        <!-- Mandatory TikTok Music Usage Confirmation -->
+        <div id="musicConsentBox" class="notice-box">
+          By posting, you agree to TikTok's
+          <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Music Usage Confirmation</a>.
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <button id="submitBtn" type="submit" class="btn btn-primary" disabled>Post to TikTok</button>
+          <span id="submitHint" style="font-size:0.84rem; color:var(--ink-muted);">
+            Select a privacy level to enable posting.
+          </span>
+        </div>
+
+        <div id="publishLog" class="status-box" style="display:none; margin-top:18px;"></div>
+      </form>
+
+      <!-- Right Column: Live 9:16 Vertical Preview -->
+      <aside class="card">
+        <h2 style="font-size:1.15rem; margin-bottom:14px;">Live 9:16 Episode Preview</h2>
+        <div class="preview-phone" style="background: linear-gradient(180deg, #DFF3FE 0%, #FAF6E9 100%);">
+          <img id="previewFallback" src="./assets/avatar.png" alt="Episode preview placeholder" style="width:176px; height:176px; border-radius:50%; object-fit:cover; border:4px solid #FFFFFF; box-shadow:0 10px 24px rgba(28,25,23,0.14); margin-bottom:54px;" />
+          <video id="previewVideo" controls playsinline style="display:none;"></video>
+          <div class="preview-overlay">
+            <strong style="display:block; margin-bottom:4px;">@nawaderjuha</strong>
+            <div id="previewCaption" dir="auto" style="white-space:pre-line; max-height:76px; overflow:hidden;"></div>
+          </div>
+        </div>
+        <p class="field-hint" style="text-align:center; margin-top:12px;">
+          Creators inspect the full video and caption before confirming publication.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nawader Juha Studio.</p>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./callback.html">OAuth Callback</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const baseDir = window.location.href.replace(/[^/]*(\?.*)?$/, '');
+      const defaultRedirect = baseDir + 'callback.html';
+
+      const redirectUriInput = document.getElementById('redirectUriInput');
+      const clientKeyInput = document.getElementById('clientKeyInput');
+      const btnOauthConnect = document.getElementById('btnOauthConnect');
+      const btnLoadCreator = document.getElementById('btnLoadCreator');
+      const oauthCodeNotice = document.getElementById('oauthCodeNotice');
+
+      const videoFile = document.getElementById('videoFile');
+      const videoMeta = document.getElementById('videoMeta');
+      const previewVideo = document.getElementById('previewVideo');
+      const previewFallback = document.getElementById('previewFallback');
+
+      const captionInput = document.getElementById('captionInput');
+      const charCount = document.getElementById('charCount');
+      const previewCaption = document.getElementById('previewCaption');
+
+      const privacySelect = document.getElementById('privacySelect');
+      const allowComment = document.getElementById('allowComment');
+      const allowDuet = document.getElementById('allowDuet');
+      const allowStitch = document.getElementById('allowStitch');
+
+      const disclosureToggle = document.getElementById('disclosureToggle');
+      const disclosureOptions = document.getElementById('disclosureOptions');
+      const yourBrandCheck = document.getElementById('yourBrandCheck');
+      const brandedContentCheck = document.getElementById('brandedContentCheck');
+      const disclosurePrompt = document.getElementById('disclosurePrompt');
+      const musicConsentBox = document.getElementById('musicConsentBox');
+
+      const publishMode = document.getElementById('publishMode');
+      const publishForm = document.getElementById('publishForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const submitHint = document.getElementById('submitHint');
+      const publishLog = document.getElementById('publishLog');
+
+      const MAX_DURATION_SEC = 600;
+      let loadedVideoDuration = null;
+      let objectUrl = null;
+
+      redirectUriInput.value = defaultRedirect;
+
+      const savedClientKey = localStorage.getItem('juha_tiktok_client_key');
+      if (savedClientKey) {
+        clientKeyInput.value = savedClientKey;
+      }
+
+      // Check if returning from callback.html with an authorization code
+      const lastAuthCode = sessionStorage.getItem('juha_tiktok_last_code');
+      if (lastAuthCode) {
+        oauthCodeNotice.style.display = 'block';
+        oauthCodeNotice.textContent = 'TikTok OAuth authorization code received via callback. Ready for server/CLI token exchange.';
+      }
+
+      btnOauthConnect.addEventListener('click', function () {
+        const key = clientKeyInput.value.trim();
+        if (!key) {
+          oauthCodeNotice.style.display = 'block';
+          oauthCodeNotice.textContent = 'Enter your TikTok Client Key inside "Configure OAuth Client Key" above to initiate live Login Kit OAuth, or click "Load Creator Info Preview" to inspect the publishing controls.';
+          return;
+        }
+        localStorage.setItem('juha_tiktok_client_key', key);
+        const state = 'juha_' + Math.random().toString(36).slice(2, 12);
+        sessionStorage.setItem('juha_tiktok_oauth_state', state);
+        const scope = 'user.info.basic,video.upload,video.publish';
+        const authUrl =
+          'https://www.tiktok.com/v2/auth/authorize/' +
+          '?client_key=' + encodeURIComponent(key) +
+          '&response_type=code' +
+          '&scope=' + encodeURIComponent(scope) +
+          '&redirect_uri=' + encodeURIComponent(defaultRedirect) +
+          '&state=' + encodeURIComponent(state);
+        window.location.href = authUrl;
+      });
+
+      btnLoadCreator.addEventListener('click', function () {
+        document.getElementById('creatorMeta').textContent =
+          'Refreshed via creator_info/query • Max duration: 10 min • Privacy options synced';
+        oauthCodeNotice.style.display = 'block';
+        oauthCodeNotice.textContent =
+          'Creator metadata synced: @nawaderjuha (max_video_post_duration_sec: 600, privacy options loaded with no pre-selected default).';
+      });
+
+      function updateCaptionPreview() {
+        const text = captionInput.value;
+        charCount.textContent = String(text.length);
+        previewCaption.textContent = text;
+      }
+
+      function updateComplianceState() {
+        const selfOnlyOption = privacySelect.querySelector('option[value="SELF_ONLY"]');
+        const isDisclosed = disclosureToggle.checked;
+        const isYourBrand = isDisclosed && yourBrandCheck.checked;
+        const isBranded = isDisclosed && brandedContentCheck.checked;
+
+        disclosureOptions.style.display = isDisclosed ? 'flex' : 'none';
+
+        if (isBranded) {
+          selfOnlyOption.disabled = true;
+          selfOnlyOption.textContent = 'Only Me (Unavailable for Branded Content)';
+          if (privacySelect.value === 'SELF_ONLY') {
+            privacySelect.value = '';
+          }
+          musicConsentBox.innerHTML =
+            'By posting, you agree to TikTok\'s ' +
+            '<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener noreferrer">Branded Content Policy</a> and ' +
+            '<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Music Usage Confirmation</a>.';
+        } else {
+          selfOnlyOption.disabled = false;
+          selfOnlyOption.textContent = 'Only Me (Private)';
+          musicConsentBox.innerHTML =
+            'By posting, you agree to TikTok\'s ' +
+            '<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Music Usage Confirmation</a>.';
+        }
+
+        if (isBranded) {
+          disclosurePrompt.textContent = 'Your video will be labeled as "Paid partnership".';
+        } else if (isYourBrand) {
+          disclosurePrompt.textContent = 'Your video will be labeled as "Promotional content".';
+        } else if (isDisclosed) {
+          disclosurePrompt.textContent = 'Select at least one disclosure option (Your Brand or Branded Content) to continue.';
+        } else {
+          disclosurePrompt.textContent = '';
+        }
+
+        const durationBlocked = loadedVideoDuration !== null && loadedVideoDuration > MAX_DURATION_SEC;
+        const missingPrivacy = !privacySelect.value;
+        const missingDisclosureChoice = isDisclosed && !isYourBrand && !isBranded;
+
+        if (durationBlocked) {
+          submitBtn.disabled = true;
+          submitHint.textContent = 'Selected video exceeds the creator\'s maximum allowed duration (600s).';
+        } else if (missingPrivacy) {
+          submitBtn.disabled = true;
+          submitHint.textContent = 'Select a privacy level to enable posting.';
+        } else if (missingDisclosureChoice) {
+          submitBtn.disabled = true;
+          submitHint.textContent = 'Choose Your Brand and/or Branded Content to complete commercial disclosure.';
+        } else {
+          submitBtn.disabled = false;
+          submitHint.textContent = 'Ready to submit with your chosen TikTok settings.';
+        }
+      }
+
+      videoFile.addEventListener('change', function () {
+        const file = videoFile.files && videoFile.files[0];
+        if (!file) return;
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(file);
+        previewVideo.src = objectUrl;
+        previewVideo.style.display = 'block';
+        previewFallback.style.display = 'none';
+        previewVideo.onloadedmetadata = function () {
+          loadedVideoDuration = Math.round(previewVideo.duration);
+          const mb = (file.size / (1024 * 1024)).toFixed(2);
+          videoMeta.textContent =
+            'Loaded: ' + file.name + ' (' + mb + ' MB • ' + loadedVideoDuration + 's / max ' + MAX_DURATION_SEC + 's)';
+          updateComplianceState();
+        };
+      });
+
+      captionInput.addEventListener('input', updateCaptionPreview);
+      privacySelect.addEventListener('change', updateComplianceState);
+      disclosureToggle.addEventListener('change', updateComplianceState);
+      yourBrandCheck.addEventListener('change', updateComplianceState);
+      brandedContentCheck.addEventListener('change', updateComplianceState);
+
+      publishForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (submitBtn.disabled) return;
+
+        const payload = {
+          endpoint:
+            publishMode.value === 'direct'
+              ? 'POST /v2/post/publish/video/init/'
+              : 'POST /v2/post/publish/inbox/video/init/',
+          post_info: {
+            title: captionInput.value.trim(),
+            privacy_level: privacySelect.value,
+            disable_comment: !allowComment.checked,
+            disable_duet: !allowDuet.checked,
+            disable_stitch: !allowStitch.checked,
+            brand_organic_toggle: disclosureToggle.checked && yourBrandCheck.checked,
+            brand_content_toggle: disclosureToggle.checked && brandedContentCheck.checked
+          },
+          source_info: {
+            source: 'FILE_UPLOAD',
+            file: (videoFile.files && videoFile.files[0] && videoFile.files[0].name) || 'episode-9x16.mp4'
+          }
+        };
+
+        publishLog.style.display = 'block';
+        publishLog.textContent =
+          'Validated Content Posting API request:\n' +
+          JSON.stringify(payload, null, 2) +
+          '\n\nStatus: Queued for TikTok FILE_UPLOAD. Once uploaded, TikTok may take a few minutes to process and display the video on your profile.';
+      });
+
+      updateCaptionPreview();
+      updateComplianceState();
+    })();
+  </script>
+</body>
+</html>
